@@ -33,9 +33,9 @@ HackerRank Problem Solving (Intermediate)
 I am Aayush Barot, a passionate Computer Applications student with an interest in software development, web development, data analysis, and problem-solving. I enjoy building practical solutions and continuously improving my technical skills through projects and coding challenges.
 
 📬 Contact
-Email: your-email@example.com
-LinkedIn: Your LinkedIn Profile
-GitHub: Your GitHub Profile
+Email:aayush150706@gmail.com
+LinkedIn:www.linkedin.com/in/aayushbarott
+GitHub:
 🔗 Live Demo
 
-Add your portfolio website link here.
+https://aayush-portfolio-omega-lake.vercel.app
