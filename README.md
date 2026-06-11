@@ -1,4 +1,8 @@
-🚀 Aayush Barot Portfolio
+# 👋 Hi, I'm Aayush Barot
+
+## 🚀 Java Backend Developer | Computer Science Engineering Student
+
+### Passionate about Java, Spring Boot, SQL, Backend Development & Problem Solving
 
 Welcome to my personal portfolio website! This portfolio showcases my projects, skills, certifications, and professional journey as an aspiring software developer and data analyst.
 
