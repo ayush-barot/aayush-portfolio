@@ -39,3 +39,4 @@ GitHub:
 🔗 Live Demo
 
 https://aayush-portfolio-omega-lake.vercel.app
+https://www.hackerrank.com/profile/aayush150706
