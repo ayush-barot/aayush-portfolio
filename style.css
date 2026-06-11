@@ -203,11 +203,25 @@ animation:rotateReverse 20s linear infinite;
 
 /* About */
 
-.about p{
-font-size:18px;
-line-height:2;
-max-width:1000px;
-color:#cbd5e1;
+.about {
+    padding: 100px 8%;
+    background: #020826;
+}
+
+.about h2 {
+    font-size: 4rem;
+    margin-bottom: 40px;
+}
+
+.about p {
+    font-size: 1.6rem;
+    line-height: 2;
+    color: #e5e7eb;
+
+    max-width: 100%;
+    width: 100%;
+
+    text-align: left;
 }
 
 /* Skills */
