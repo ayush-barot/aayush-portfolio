@@ -35,7 +35,7 @@ I am Aayush Barot, a passionate Computer Applications student with an interest i
 📬 Contact
 Email:aayush150706@gmail.com
 LinkedIn:www.linkedin.com/in/aayushbarott
-GitHub:
+GitHub: https://github.com/ayush-barot
 🔗 Live Demo
 
 https://aayush-portfolio-omega-lake.vercel.app
