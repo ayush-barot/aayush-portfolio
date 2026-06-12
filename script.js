@@ -69,3 +69,21 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll("section").forEach((section) => {
   observer.observe(section);
 });
+/* Scroll Animation */
+const hiddenElements = document.querySelectorAll(".hidden");
+
+const hiddenObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+});
+
+hiddenElements.forEach((el) => hiddenObserver.observe(el));
+
+
+
+
+
+
