@@ -1,46 +1,18 @@
-# 👋 Hi, I'm Aayush Barot
+# Aayush Barot — Developer Portfolio
 
-## 🚀 Java Backend Developer | Computer Science Engineering Student
+Personal portfolio focused on Python and backend development.
 
-### Passionate about Java, Spring Boot, SQL, Backend Development & Problem Solving
+**[Live portfolio](https://aayush-portfolio-omega-lake.vercel.app)**
 
-Welcome to my personal portfolio website! This portfolio showcases my projects, skills, certifications, and professional journey as an aspiring software developer and data analyst.
+## Featured projects
+- [Fieldnotes Commerce](https://github.com/ayush-barot/fieldnotes-commerce) — [Live demo](https://fieldnotes-store-m7ky.onrender.com/)
+- [SupportFlow AI](https://github.com/ayush-barot/supportflow-ai) — [Live demo](https://supportflow-ai-0mn0.onrender.com/)
+- Personal Expense Management System — in development.
 
-🌟 Features
-Responsive and modern design
-About Me section
-Skills and Technologies
-Project Showcase
-Certifications
-Contact Information
-Smooth user experience across devices
-🛠️ Technologies Used
-HTML5
-CSS3
-JavaScript
-React.js (if used)
-Bootstrap/Tailwind CSS (if used)
-Git & GitHub
-📂 Projects Highlighted
-Brand Rating Analysis using R
-Data Analysis Projects
-Web Development Projects
-Academic Projects
-📜 Certifications
-HackerRank Java (Basic)
-HackerRank Java (Intermediate)
-HackerRank SQL (Intermediate)
-HackerRank Problem Solving (Basic)
-HackerRank Problem Solving (Intermediate)
-👨‍💻 About Me
+## Website
+Static responsive HTML, CSS and JavaScript. Open `index.html` locally. The project screenshots are loaded from the corresponding public GitHub repositories. The updated print-friendly résumé is `resume.html`; the legacy PDF is not linked because it has not been replaced.
 
-I am Aayush Barot, a passionate Computer Applications student with an interest in software development, web development, data analysis, and problem-solving. I enjoy building practical solutions and continuously improving my technical skills through projects and coding challenges.
-
-📬 Contact
-Email:aayush150706@gmail.com
-LinkedIn:www.linkedin.com/in/aayushbarott
-GitHub: https://github.com/ayush-barot
-🔗 Live Demo
-
-https://aayush-portfolio-omega-lake.vercel.app
-https://www.hackerrank.com/profile/aayush150706
+## Contact
+- [LinkedIn](https://www.linkedin.com/in/aayushbarott/)
+- [GitHub](https://github.com/ayush-barot)
+- [Email](mailto:aayush150706@gmail.com)
