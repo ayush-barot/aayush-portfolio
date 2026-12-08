@@ -7,6 +7,7 @@ Personal portfolio focused on Python and backend development.
 ## Featured projects
 - [Fieldnotes Commerce](https://github.com/ayush-barot/fieldnotes-commerce) — [Live demo](https://fieldnotes-store-m7ky.onrender.com/)
 - [SupportFlow AI](https://github.com/ayush-barot/supportflow-ai) — [Live demo](https://supportflow-ai-0mn0.onrender.com/)
+- [ReachOut — Smart Email Reach-Out Extension](https://github.com/ayush-barot/email-reachout-extension)
 - Personal Expense Management System — in development.
 
 ## Website
