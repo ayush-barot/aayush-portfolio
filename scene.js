@@ -10,11 +10,11 @@ async function init(){
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.1,80);
- camera.position.set(0,2.35,7.6);camera.lookAt(0,1.55,0);
+ camera.position.set(0,2.35,7.0);camera.lookAt(0,1.55,0);
  const group=new T.Group();scene.add(group);
 
  const material=(color,roughness=.65)=>new T.MeshStandardMaterial({color,roughness});
- const navy=material(0x243e55), trousers=material(0x26313c), skin=material(0xd7a17d), hair=material(0x25282a), shoe=material(0x172c40), ivory=material(0xf8f5ed);
+ const navy=material(0x777b78), trousers=material(0x303435), skin=material(0xc79573), hair=material(0x40382d), shoe=material(0x172c40), ivory=material(0xf8f5ed);
  const box=(parent,w,h,d,mat,x,y,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;};
  const human=new T.Group();group.add(human);
  function ell(parent,mat,x,y,z,sx,sy,sz){const m=new T.Mesh(new T.SphereGeometry(1,32,24),mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
@@ -27,19 +27,43 @@ async function init(){
  ell(human,navy,...shoulder,.21,.23,.21);if(sign<0){limb(human,navy,shoulder,elbow,.20,.14);ell(human,navy,...elbow,.14,.14,.14);limb(human,skin,elbow,hand,.105,.079);ell(human,skin,...hand,.10,.16,.09);}
  }
  limb(human,skin,[0,2.16,0],[0,2.47,0],.15,.145);
- ell(human,skin,0,2.72,.025,.34,.43,.30);
+ // Sculpted head with a tapered jaw, cheekbones and short cropped hair.
+ const headGeo=new T.SphereGeometry(1,64,48);
+ const hp=headGeo.attributes.position;
+ for(let i=0;i<hp.count;i++){
+ const y=hp.getY(i),x=hp.getX(i),z=hp.getZ(i);
+ const jaw=y<-.18?1-.24*Math.min(1,(-y-.18)/.75):1;
+ const brow=Math.exp(-Math.pow((y-.21)/.14,2))*Math.max(0,z)*.035;
+ hp.setXYZ(i,x*jaw,y,z+brow);
+ }
+ headGeo.computeVertexNormals();
+ const head=new T.Mesh(headGeo,skin);head.scale.set(.315,.405,.30);head.position.set(0,2.72,.025);head.castShadow=true;human.add(head);
+ ell(human,skin,0,2.48,.105,.205,.15,.205);
+ for(const sign of [-1,1])ell(human,skin,sign*.17,2.68,.195,.115,.12,.10);
  ell(human,skin,-.335,2.73,.015,.075,.12,.075);ell(human,skin,.335,2.73,.015,.075,.12,.075);
- ell(human,hair,0,2.98,-.035,.36,.26,.32);
- ell(human,hair,-.21,3.02,.085,.18,.14,.25);
- for(const sign of [-1,1]){ell(human,hair,sign*.125,2.76,.294,.034,.022,.018);ell(human,hair,sign*.125,2.83,.285,.075,.018,.02);}
- ell(human,skin,0,2.68,.31,.055,.08,.057);
+ const scalp=new T.Mesh(new T.SphereGeometry(1,64,32,0,Math.PI*2,0,Math.PI*.46),hair);scalp.position.set(0,2.75,.01);scalp.scale.set(.321,.402,.308);scalp.castShadow=true;human.add(scalp);
+ const stubble=material(0x90735b);
+ for(let i=0;i<90;i++){const a=i*2.39996;const yy=-.65+(i%9)*.045;const rr=Math.sqrt(1-yy*yy);const xx=Math.sin(a)*rr;if(Math.cos(a)<.36)continue;ell(human,stubble,xx*.272,2.72+yy*.39,.025+Math.cos(a)*rr*.298,.006,.009,.004);}
+ for(const sign of [-1,1]){ell(human,material(0xe0d6c4),sign*.115,2.765,.292,.059,.024,.022);ell(human,hair,sign*.115,2.765,.312,.023,.022,.009);const brow=ell(human,hair,sign*.116,2.815,.29,.070,.014,.018);brow.rotation.z=sign*.11;}
+ ell(human,skin,0,2.72,.305,.043,.11,.052);ell(human,skin,0,2.65,.348,.058,.037,.043);
  ell(human,material(0x9c624e),0,2.56,.282,.075,.014,.016);
  // Collar and shirt placket add readable clothing detail.
- for(const sign of [-1,1]){const collar=box(human,.20,.28,.035,ivory,sign*.12,2.21,.237);collar.rotation.z=sign*.38;}
+ for(const sign of [-1,1]){const collar=box(human,.20,.28,.035,material(0x525653),sign*.12,2.21,.237);collar.rotation.z=sign*.38;}
  box(human,.027,.95,.018,material(0x172c40),0,1.72,.29);
  for(let i=0;i<4;i++)ell(human,ivory,0,2.02-i*.19,.309,.018,.018,.009);
  // Original battle-royale-inspired outfit, without weapons or game assets.
  const cloth=material(0x34463f), strap=material(0x222d2b), metal=material(0x8b938c,.35);
+ // Layered tactical vest, stitched pockets, belt, and shoulder webbing.
+ const vest=material(0x303936), seam=material(0x58605a), buckle=material(0x858a81,.4);
+ ell(human,vest,0,1.76,.13,.465,.53,.24);
+ for(const side of [-1,1]){
+ const panel=box(human,.29,.46,.10,vest,side*.245,1.69,.29);panel.rotation.y=side*.18;
+ for(let row=0;row<4;row++)box(human,.25,.034,.025,seam,side*.245,1.53+row*.085,.35);
+ box(human,.25,.20,.12,vest,side*.25,1.35,.31);
+ box(human,.24,.035,.035,seam,side*.25,1.43,.38);
+ }
+ ell(human,strap,0,1.05,0,.405,.085,.27);
+ box(human,.15,.11,.06,buckle,0,1.05,.28);
  const backpack=new T.Group();human.add(backpack);
  ell(backpack,cloth,.23,1.76,-.37,.44,.59,.30);
  ell(backpack,strap,.23,1.67,-.59,.36,.38,.17);
@@ -78,7 +102,7 @@ async function init(){
  let yaw=-.32,pitch=0,drag=null,visible=true,raf=0,dirty=true,scroll=0,hover=false,tapped=false,last=0,reveal=0;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  stage.hidden=false;host.append(renderer.domElement);art.classList.add('scene-ready');
- function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w/h<.9?53:42;camera.updateProjectionMatrix();dirty=true;}
+ function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w/h<.9?56:45;camera.updateProjectionMatrix();dirty=true;}
  new ResizeObserver(resize).observe(host);resize();
  function frame(ms){raf=requestAnimationFrame(frame);if(!visible||document.hidden)return;if(reduced.matches&&!dirty)return;const t=ms*.001;const motion=!reduced.matches;const dt=Math.min(.05,(ms-last)/1000||.016);last=ms;
  human.rotation.y=yaw+(motion&&!drag?Math.sin(t*.55)*.08:0);human.rotation.x=pitch;
