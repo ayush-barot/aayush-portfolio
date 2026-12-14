@@ -1,0 +1,68 @@
+// Genuine 3D geometry; no raster illustration used when WebGL succeeds.
+const stage=document.querySelector('.scene-stage');
+const host=stage?.querySelector('.scene-canvas');
+const art=stage?.closest('.hero-art');
+if(host&&art) init().catch(error=>{console.warn('3D fallback:',error);stage.hidden=true;art.classList.remove('scene-ready')});
+async function init(){
+ const T=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+ const renderer=new T.WebGLRenderer({alpha:true,antialias:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+ renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.1,80);
+ camera.position.set(5.4,3.7,8.3);camera.lookAt(0,.6,0);
+ const group=new T.Group();scene.add(group);
+ const navy=new T.MeshStandardMaterial({color:0x172c40,metalness:.62,roughness:.34});
+ const edge=new T.MeshStandardMaterial({color:0x788b93,metalness:.72,roughness:.32});
+ const keys=new T.MeshStandardMaterial({color:0x24394a,roughness:.48});
+ const teal=new T.MeshStandardMaterial({color:0x196c67,metalness:.25,roughness:.35});
+ const box=(parent,w,h,d,mat,x,y,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;};
+ const laptop=new T.Group();group.add(laptop);
+ box(laptop,3.9,.17,2.55,navy,0,0,0);
+ box(laptop,3.84,.045,2.49,edge,0,.10,0);
+ box(laptop,3.43,.04,1.08,navy,0,.135,-.43);
+ for(let r=0;r<5;r++)for(let k=0;k<14;k++)box(laptop,.205,.045,.155,keys,(k-6.5)*.237,.17,-.83+r*.203);
+ box(laptop,1.24,.025,.63,edge,0,.14,.78);
+ box(laptop,1.18,.028,.57,navy,0,.155,.78);
+ const lid=new T.Group();lid.position.set(0,.12,-1.18);lid.rotation.x=-.17;laptop.add(lid);
+ box(lid,3.87,2.43,.14,navy,0,1.215,0);
+ box(lid,3.64,2.20,.035,keys,0,1.215,.085);
+ const cv=document.createElement('canvas');cv.width=1024;cv.height=620;const ctx=cv.getContext('2d');
+ ctx.fillStyle='#172c40';ctx.fillRect(0,0,1024,620);
+ ctx.fillStyle='#233d50';ctx.fillRect(0,0,1024,62);
+ ['#f1a89a','#e9c480','#83c9b3'].forEach((color,i)=>{ctx.fillStyle=color;ctx.beginPath();ctx.arc(30+i*27,31,8,0,Math.PI*2);ctx.fill()});
+ ctx.fillStyle='#a9c9c4';ctx.font='22px monospace';ctx.fillText('portfolio / developer.py',390,39);
+ ctx.font='bold 54px system-ui';ctx.fillStyle='#f8f5ed';ctx.fillText('Aayush Barot',65,163);
+ ctx.font='30px system-ui';ctx.fillStyle='#83e6c1';ctx.fillText('Python & Backend Developer',65,218);
+ ctx.font='25px monospace';
+ ['class Developer:','    stack = ["Python", "FastAPI"]','    database = "PostgreSQL"','    focus = "Build meaningful software"'].forEach((line,i)=>{ctx.fillStyle=i===0?'#83e6c1':'#f8f5ed';ctx.fillText(line,65,310+i*46)});
+ ctx.fillStyle='#196c67';ctx.fillRect(65,520,280,54);ctx.fillStyle='#fffdf8';ctx.font='bold 23px system-ui';ctx.fillText('Explore my work  →',82,555);
+ const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+ const screen=new T.Mesh(new T.PlaneGeometry(3.52,2.12),new T.MeshBasicMaterial({map:tex,toneMapped:false}));screen.position.set(0,1.215,.108);lid.add(screen);
+ const badge=(label,x,y,z)=>{const canvas=document.createElement('canvas');canvas.width=512;canvas.height=180;const g=canvas.getContext('2d');g.fillStyle='#fffdf8';g.fillRect(0,0,512,180);g.fillStyle='#196c67';g.font='bold 55px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(label,256,90);const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;const o=new T.Group();box(o,1.6,.56,.13,teal,0,0,0);const p=new T.Mesh(new T.PlaneGeometry(1.51,.48),new T.MeshBasicMaterial({map:t,toneMapped:false}));p.position.z=.071;o.add(p);o.position.set(x,y,z);group.add(o);return o;};
+ const badges=[badge('Python',-2.25,2.55,.2),badge('FastAPI',2.05,2.75,-.6),badge('SQL',2.25,.8,1.25)];
+ scene.add(new T.HemisphereLight(0xffffff,0x7c948b,2.1));
+ const key=new T.DirectionalLight(0xfff4df,3.3);key.position.set(-3,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:.5,far:20});key.shadow.bias=-.0003;scene.add(key);
+ const fill=new T.DirectionalLight(0x8bdad0,1.8);fill.position.set(5,3,-5);scene.add(fill);
+ const floor=new T.Mesh(new T.PlaneGeometry(30,30),new T.ShadowMaterial({opacity:.17}));floor.rotation.x=-Math.PI/2;floor.position.y=-.7;floor.receiveShadow=true;scene.add(floor);
+ let yaw=-.2,pitch=.04,drag=null,visible=true,raf=0,dirty=true,scroll=0;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ stage.hidden=false;host.append(renderer.domElement);art.classList.add('scene-ready');
+ function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w/h<.9?52:38;camera.updateProjectionMatrix();dirty=true;}
+ new ResizeObserver(resize).observe(host);resize();
+ function frame(ms){raf=requestAnimationFrame(frame);if(!visible||document.hidden)return;if(reduced.matches&&!dirty)return;const t=ms*.001;const motion=!reduced.matches;
+ group.rotation.y=yaw+(motion&&!drag?Math.sin(t*.55)*.12:0);group.rotation.x=pitch;
+ group.position.y=motion?Math.sin(t*1.2)*.12:0;
+ badges.forEach((b,i)=>{b.rotation.y=-group.rotation.y+.18;b.position.y=[2.55,2.75,.8][i]+(motion?Math.sin(t*1.5+i)*.11:0)});
+ camera.position.y=3.7+(motion?scroll*.8:0);camera.lookAt(0,.65,0);renderer.render(scene,camera);dirty=false;}
+ raf=requestAnimationFrame(frame);
+ host.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;drag={x:e.clientX,y:e.clientY};host.setPointerCapture(e.pointerId);});
+ host.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag.x)*.009;pitch=Math.max(-.55,Math.min(.55,pitch+(e.clientY-drag.y)*.006));drag={x:e.clientX,y:e.clientY};dirty=true;});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(n=>host.addEventListener(n,()=>{drag=null;}));
+ stage.querySelectorAll('[data-orbit]').forEach(b=>b.addEventListener('click',()=>{yaw+=Number(b.dataset.orbit)*Math.PI/4;dirty=true;}));
+ stage.querySelector('[data-reset]').addEventListener('click',()=>{yaw=-.2;pitch=.04;dirty=true;});
+ window.addEventListener('scroll',()=>{scroll=Math.min(1,window.scrollY/innerHeight);dirty=true;},{passive:true});
+ reduced.addEventListener('change',()=>{dirty=true;});
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting;dirty=true;}).observe(host);
+ renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);stage.hidden=true;art.classList.remove('scene-ready');});
+}

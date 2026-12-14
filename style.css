@@ -35,3 +35,17 @@
 }
 @media(max-width:650px){.hero-art::after{left:28%;right:28%}.hero-art{animation-duration:7s}}
 @media(prefers-reduced-motion:reduce){.hero-art,.hero-art img,.hero-copy>*,.motion-reveal,.gallery-motion,.project,.skill,.cert,.contact,.btn,.nav-cta,.project .preview img{animation:none!important;transition:none!important;transform:none!important;translate:none!important;scale:none!important}}
+
+/* True WebGL showroom, same design tokens. */
+.hero-art.scene-ready{animation:none;isolation:isolate}
+.hero-art.scene-ready>img,.hero-art.scene-ready::before,.hero-art.scene-ready::after{display:none}
+.scene-stage{position:relative;width:100%;min-width:0}
+.scene-stage[hidden]{display:none}
+.scene-canvas{width:100%;height:clamp(310px,41vw,560px);cursor:grab;touch-action:pan-y}
+.scene-canvas:active{cursor:grabbing}
+.scene-canvas canvas{display:block;width:100%;height:100%}
+.scene-controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mint);font:650 10px/1.4 ui-monospace,monospace;letter-spacing:.08em}
+.scene-controls button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:8px 12px;min-height:36px}
+.scene-controls button:hover{border-color:var(--mint)}
+.project .preview{perspective:1000px}
+@media(max-width:650px){.scene-canvas{height:300px}.scene-controls{gap:6px}}
