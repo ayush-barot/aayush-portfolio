@@ -28,3 +28,18 @@ header{background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px
 @media(max-width:750px){#projects>.coverflow{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{flex-wrap:wrap;gap:8px}.navlinks{order:4;width:100%;justify-content:space-between;display:flex;gap:8px;flex-wrap:wrap}.hero{min-height:auto}}
 @media(max-width:440px){#projects>.coverflow{grid-template-columns:1fr}#theme-switch span{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.hero-art,#projects .coverflow button{transform:none!important}}
+
+/* Mission HUD and consistent theme contrast */
+.mission-progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:100;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--mint),var(--glow));pointer-events:none}
+.navlinks a[aria-current="location"]{color:var(--mint);text-decoration:underline;text-underline-offset:6px}
+#projects .coverflow button{overflow:hidden;min-width:0}
+#projects .coverflow button:after{content:"VIEW PROJECT ↗";font:10px monospace;letter-spacing:.12em;color:var(--mint);margin-top:auto;padding-top:10px}
+#projects .cover-preview{background:color-mix(in srgb,var(--panel) 80%,var(--line))}
+#projects .cover-preview img{object-fit:contain}
+:root[data-experience="light"]{color-scheme:light}
+:root[data-experience="dark"] :is(.btn,.nav-cta,.tags span,.featured-repos a,.gh-row,.cert,.skill-orbit span){border-color:var(--line)}
+:root[data-experience="dark"] .btn:not(.primary){background:var(--panel);color:var(--text)}
+:root[data-experience="dark"] .skill-orbit span:not(.orbit-center){background:var(--panel);color:var(--text)}
+:root[data-experience="dark"] #skills .skill-orbit{background:radial-gradient(ellipse at center,#294866,#111c2c 55%,var(--bg) 85%)}
+:root[data-experience="dark"] .hero h1{color:var(--text)}
+@media(max-width:750px){.navlinks a{font-size:12px}.nav-cta{font-size:12px}.hero-copy{min-width:0}.hero h1{overflow-wrap:anywhere}}
