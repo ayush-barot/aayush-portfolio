@@ -1,0 +1,12 @@
+{
+  "name": "aayush-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  }
+}

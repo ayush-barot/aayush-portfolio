@@ -1,0 +1,250 @@
+[
+  {
+    "id": "profile",
+    "title": "Aayush's public profile",
+    "keywords": "aayush about who hire experience education fresher role career contact resume résumé location",
+    "text": "Aayush Barot is a B.Tech Computer Science & Engineering student at J.G. University in Ahmedabad, India, expected graduation 2027. He seeks entry-level software engineering, Python, backend or full-stack developer opportunities. His portfolio showcases hands-on application and backend projects, not unverified professional employment. He is building Siyora as an independent marketplace project. Public contact: aayush150706@gmail.com, LinkedIn and GitHub links below.",
+    "actions": [
+      {
+        "label": "View résumé",
+        "url": "https://aayush-portfolio-omega-lake.vercel.app/resume.pdf"
+      },
+      {
+        "label": "Contact Aayush",
+        "url": "#contact"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/aayushbarott/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/ayush-barot"
+      }
+    ]
+  },
+  {
+    "id": "skills",
+    "title": "Résumé technical skills",
+    "keywords": "technical stack skill technologies languages python java fastapi sql react docker testing deployment security data ai",
+    "text": "Languages: Python, Java, SQL, C, C++. Backend: FastAPI, REST APIs, SQLAlchemy, Pydantic, Alembic, JWT, role-based access, Argon2, scrypt, OOP. Databases: PostgreSQL, MySQL, relational design, SQL, ACID transactions, row-level locking. Frontend: React, TypeScript, HTML, CSS, JavaScript. Data/AI: Pandas, data analytics, OpenAI API integration. Testing and DevOps: Pytest, Playwright, Docker, Git, GitHub Actions, CI/CD, Swagger UI, Linux, Render, Vercel, Neon. Strong project focus on reliable APIs, secure authentication, relational data, tests and deployment.",
+    "actions": [
+      {
+        "label": "Explore skills",
+        "url": "#about"
+      },
+      {
+        "label": "View résumé",
+        "url": "https://aayush-portfolio-omega-lake.vercel.app/resume.pdf"
+      }
+    ]
+  },
+  {
+    "id": "fieldnotes",
+    "title": "Fieldnotes: transactional e-commerce API",
+    "keywords": "fieldnotes e-commerce ecommerce checkout stock inventory locking concurrency retry idempotent duplicate rollback transaction api fastapi postgres tests receipt",
+    "text": "Fieldnotes is a stationery storefront with Python, FastAPI, PostgreSQL, SQLAlchemy, Pydantic, JWT, HTML/CSS/JS, Pytest and Docker. The résumé describes 11 REST endpoints and 7 relational tables. Checkout runs in one database transaction, locks inventory rows to prevent overselling, checks quantity, uses unique request IDs so duplicate retries return the original receipt, and rolls back all writes on insufficient stock. Prices use integer paise and order records preserve product names, prices and quantities. JWT, scrypt password hashing and customer/admin roles protect data. Integration tests in GitHub Actions verify checkout retries, stock rollback and access permissions. Deployed demo records demonstration purchases without taking payment; free Render may cold-start. Current README and older résumé differ on product count, so do not state a catalog count. Build Room simulations illustrate these ideas but do not run the actual checkout backend.",
+    "actions": [
+      {
+        "label": "Fieldnotes source",
+        "url": "https://github.com/ayush-barot/fieldnotes-commerce"
+      },
+      {
+        "label": "Live demo",
+        "url": "https://fieldnotes-store-m7ky.onrender.com/"
+      },
+      {
+        "label": "API docs",
+        "url": "https://fieldnotes-store-m7ky.onrender.com/docs"
+      },
+      {
+        "label": "Real integration tests",
+        "url": "https://github.com/ayush-barot/fieldnotes-commerce/blob/main/tests/test_store.py#L31-L74"
+      },
+      {
+        "label": "Try the simulated checkout",
+        "url": "#lab"
+      }
+    ]
+  },
+  {
+    "id": "fieldnotes-tests",
+    "title": "Fieldnotes real integration-test evidence",
+    "keywords": "fieldnotes checkout request id request_id duplicate same receipt retry idempotency concurrent transaction stock rollback tests atomicity",
+    "text": "The test_lifecycle integration test uses two concurrent POST /api/orders calls with exactly the same request_id. Both return the SAME order ID; stock decreases once for the original quantity, and the cart becomes empty. A replay returns the original order/receipt, not a new order. Rollback is a separate failure path: test_stock_atomicity verifies another buyer taking the last item causes a multi-item checkout to return 409; the other product stock remains unchanged, the buyer retains both cart items, and no order is made. This evidence demonstrates idempotent retries and atomic checkout, not load testing of 100 buyers.",
+    "actions": [
+      {
+        "label": "Real integration tests",
+        "url": "https://github.com/ayush-barot/fieldnotes-commerce/blob/main/tests/test_store.py#L31-L74"
+      },
+      {
+        "label": "Fieldnotes source",
+        "url": "https://github.com/ayush-barot/fieldnotes-commerce"
+      },
+      {
+        "label": "Simulated checkout lab",
+        "url": "#lab"
+      }
+    ]
+  },
+  {
+    "id": "fintrack",
+    "title": "FinTrack: finance analytics",
+    "keywords": "fintrack finance budget expense income pandas dashboard transactions csv react typescript",
+    "text": "FinTrack is a personal expense and budget management full-stack app. Résumé: 28 REST endpoints, 4 relational models, 11 default categories, JWT authentication, Argon2 password hashing and Alembic migrations; PostgreSQL, SQLAlchemy, FastAPI/Pydantic, Pandas analytics, React and TypeScript. Budget utilization warnings at 80% and limits at 100%, reports, category spending, monthly income/expense comparisons, CSV imports/exports. Automated Pytest and Playwright checks in CI; deployed with Vercel, Render and Neon using Docker for the backend. Demo uses sample financial data; no financial advice.",
+    "actions": [
+      {
+        "label": "FinTrack source",
+        "url": "https://github.com/ayush-barot/fintrack-expense-management"
+      },
+      {
+        "label": "Live demo",
+        "url": "https://fintrack-expense-management.vercel.app/"
+      },
+      {
+        "label": "API docs",
+        "url": "https://fintrack-expense-management-s9kr.onrender.com/docs"
+      }
+    ]
+  },
+  {
+    "id": "supportflow",
+    "title": "SupportFlow AI: customer support",
+    "keywords": "supportflow support chatbot ticket ai escalations customer knowledge-based openai sync",
+    "text": "SupportFlow AI is a deployed customer-support MVP using Python, FastAPI, PostgreSQL, SQLAlchemy, React/TypeScript, JWT, Docker. 20 REST endpoints, 6 relational models, 2 role-based access levels; secure password hashing; ticket lifecycle with 3 stages and 4 priority levels; two-way messages, analytics and 8-second synchronization. FAQ/knowledge-based chatbot responds or escalates unmatched questions into tickets for humans; optional OpenAI API integration. Pytest and Playwright testing, CI, Render and Neon. Demo is for fictional data; Render may cold-start.",
+    "actions": [
+      {
+        "label": "SupportFlow source",
+        "url": "https://github.com/ayush-barot/supportflow-ai"
+      },
+      {
+        "label": "Live demo",
+        "url": "https://supportflow-ai-0mn0.onrender.com/"
+      },
+      {
+        "label": "API docs",
+        "url": "https://supportflow-ai-0mn0.onrender.com/docs"
+      }
+    ]
+  },
+  {
+    "id": "aurelis",
+    "title": "AURELIS: watch showroom and configurator",
+    "keywords": "aurelis watch watches 3d configurator ecommerce showcase webgl customizer",
+    "text": "AURELIS is a watch storefront and interactive 3D configurator. The public README describes collections, product browsing, saved favorites, customization of case, dial and strap, price updates, PNG snapshot export, a 2D fallback if WebGL 2 is unavailable, and a cart preview without collecting payment or placing real orders. The public showcase build uses a local catalog and runs without the API or MongoDB. Source repository Watch. Do not claim production commerce.",
+    "actions": [
+      {
+        "label": "AURELIS source",
+        "url": "https://github.com/ayush-barot/Watch"
+      },
+      {
+        "label": "Live demo",
+        "url": "https://aurelis-watch-studio.vercel.app/"
+      },
+      {
+        "label": "3D customizer",
+        "url": "https://aurelis-watch-studio.vercel.app/customizer"
+      }
+    ]
+  },
+  {
+    "id": "nexora",
+    "title": "Nexora / DomainFlow",
+    "keywords": "nexora domainflow domain dns reservation registry platform saas domain name",
+    "text": "Nexora is described on Aayush's public portfolio as a domain management dashboard; its source is DomainFlow. Public README describes availability searches, unique name reservations, ownership controls, quotas, DNS record configuration for A/AAAA/CNAME/TXT, account security using Argon2 and JWT sessions, abuse report review, Vercel/Neon and Docker Compose. This is a hosted development preview; public subdomain issuance and payments are not enabled.",
+    "actions": [
+      {
+        "label": "Nexora source",
+        "url": "https://github.com/ayush-barot/domainflow"
+      },
+      {
+        "label": "Development preview",
+        "url": "https://domainflow-ruddy.vercel.app/"
+      }
+    ]
+  },
+  {
+    "id": "reachout",
+    "title": "ReachOut: Gmail drafting assistant",
+    "keywords": "reachout reach out chrome extension email gmail draft outreach javascript ai",
+    "text": "ReachOut is a Chrome Manifest V3 extension for drafting Gmail replies and follow-ups. Users choose an intent and tone, review and refine a draft, then insert it into Gmail; the user decides when to send. Public README lists eight intent categories, tone customization, on-demand active email context and edit/refine controls. It does not automatically send emails, and the project says there is no background scanning. Public source is email-reachout-extension.",
+    "actions": [
+      {
+        "label": "ReachOut source",
+        "url": "https://github.com/ayush-barot/email-reachout-extension"
+      },
+      {
+        "label": "Listing",
+        "url": "https://agensi.io/skills/reachout-ai"
+      }
+    ]
+  },
+  {
+    "id": "siyora",
+    "title": "Siyora independent project",
+    "keywords": "siyora marketplace founder freelance freelancer client jobs profile",
+    "text": "Siyora is described on Aayush's public portfolio as an independent freelance marketplace project with separate client and freelancer workspaces, posting jobs, discovering talent, profiles, portfolios, search and saved jobs. Aayush identifies as founder and full-stack developer of the independent project. The repository is not publicly accessible, so do not disclose unpublished source or invent implementation details or users, revenue, traction.",
+    "actions": [
+      {
+        "label": "View portfolio projects",
+        "url": "#projects"
+      }
+    ]
+  },
+  {
+    "id": "farmer",
+    "title": "Farmer Marketplace prototype",
+    "keywords": "farmer marketplace agriculture produce sqlite crops inventory pickup",
+    "text": "Public Farmer-Marketplace README describes a local working prototype for grower produce listings and buyer pickup requests. Separate farmer/buyer accounts with role-based ownership, filters, quantities, integer-paise prices, accepted/declined workflows, transactional SQLite inventory updates preventing over-acceptance, password hashing and expiring sessions. Python 3.10+ with no external dependencies. Not a public production marketplace.",
+    "actions": [
+      {
+        "label": "Farmer Marketplace source",
+        "url": "https://github.com/ayush-barot/Farmer-Marketplace"
+      }
+    ]
+  },
+  {
+    "id": "clientradar",
+    "title": "ClientRadar AI",
+    "keywords": "clientradar client radar lead research b2b crm ai next.js fastapi brave",
+    "text": "ClientRadar helps developers review prospective clients, record evidence, and draft introductions. Dashboard Next.js, API FastAPI. The default mock provider returns labeled demo records; optional Brave search needs server-side credentials and source verification. Users can import CSV, review website observations, shortlist leads and review a draft; inferred gaps are not proof of buying intent. No claim of automated sending or real customers.",
+    "actions": [
+      {
+        "label": "ClientRadar source",
+        "url": "https://github.com/ayush-barot/Client-Radar"
+      }
+    ]
+  },
+  {
+    "id": "contextpack",
+    "title": "Context Pack CLI",
+    "keywords": "context-pack context pack coding agent cli repository project knowledge decisions",
+    "text": "The public context-pack repository describes a convention and ctx CLI for small project knowledge in a .context directory, retrieving relevant durable decisions and preferences rather than loading every note automatically. It works alongside AGENTS.md. Repository ownership alone does not prove original authorship or professional employment.",
+    "actions": [
+      {
+        "label": "Context Pack source",
+        "url": "https://github.com/ayush-barot/context-pack"
+      }
+    ]
+  },
+  {
+    "id": "certs",
+    "title": "Public HackerRank certificate links",
+    "keywords": "certification certificates hackerrank java javascript intermediate basic sql advanced node.js c# css r qualifications",
+    "text": "The original public portfolio lists ten HackerRank certificates: Java Basic, JavaScript Basic, JavaScript Intermediate, SQL Basic, SQL Intermediate, SQL Advanced, Node.js Intermediate, C# Basic, CSS Basic and R Basic. Certification links are shown in the portfolio. No additional certifications claimed.",
+    "actions": [
+      {
+        "label": "View certifications",
+        "url": "#about"
+      },
+      {
+        "label": "SQL Advanced certificate",
+        "url": "https://www.hackerrank.com/certificates/1a847b715bae"
+      },
+      {
+        "label": "Java Basic certificate",
+        "url": "https://www.hackerrank.com/certificates/e2599177d7c6"
+      }
+    ]
+  }
+]

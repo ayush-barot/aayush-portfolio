@@ -1,0 +1,12 @@
+/* Reduce expensive compositing on mobile without removing interactive features. */
+#portrait{object-fit:contain}
+@media(max-width:720px),(pointer:coarse){
+  .filmgrain{display:none}
+  .halo{animation:none!important}
+  .hero #portrait{filter:drop-shadow(4px 0 5px #0008)}
+  .hero.scan #portrait{filter:grayscale(1) contrast(1.45) sepia(.48)}
+  .terminal,.ask-panel,.ask-launcher,.modal,.arch-panel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .exhibit{filter:none!important}
+  .ask-panel{max-height:calc(100dvh - 20px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
