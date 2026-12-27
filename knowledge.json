@@ -7,7 +7,7 @@
     "actions": [
       {
         "label": "View résumé",
-        "url": "https://aayush-portfolio-omega-lake.vercel.app/resume.pdf"
+        "url": "/resume.pdf"
       },
       {
         "label": "Contact Aayush",
@@ -31,11 +31,11 @@
     "actions": [
       {
         "label": "Explore skills",
-        "url": "#about"
+        "url": "#skills"
       },
       {
         "label": "View résumé",
-        "url": "https://aayush-portfolio-omega-lake.vercel.app/resume.pdf"
+        "url": "/resume.pdf"
       }
     ]
   },
@@ -183,11 +183,15 @@
     "id": "siyora",
     "title": "Siyora independent project",
     "keywords": "siyora marketplace founder freelance freelancer client jobs profile",
-    "text": "Siyora is described on Aayush's public portfolio as an independent freelance marketplace project with separate client and freelancer workspaces, posting jobs, discovering talent, profiles, portfolios, search and saved jobs. Aayush identifies as founder and full-stack developer of the independent project. The repository is not publicly accessible, so do not disclose unpublished source or invent implementation details or users, revenue, traction.",
+    "text": "Siyora is Aayush’s independent freelance marketplace in development. Its public concept explores how newcomers can earn client trust before their first review. Aayush publicly reports sign-in, freelancer and client profiles, job posting, talent discovery, and saved jobs; an Android app is in development. The source repository is not publicly accessible. Do not invent implementation details, launch status, users, revenue or traction.",
     "actions": [
       {
         "label": "View portfolio projects",
         "url": "#projects"
+      },
+      {
+        "label": "View Siyora concept",
+        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540663026857799680/"
       }
     ]
   },
@@ -217,13 +221,13 @@
   },
   {
     "id": "contextpack",
-    "title": "Context Pack CLI",
-    "keywords": "context-pack context pack coding agent cli repository project knowledge decisions",
-    "text": "The public context-pack repository describes a convention and ctx CLI for small project knowledge in a .context directory, retrieving relevant durable decisions and preferences rather than loading every note automatically. It works alongside AGENTS.md. Repository ownership alone does not prove original authorship or professional employment.",
+    "title": "Context Pack CLI (upstream project, fork only)",
+    "keywords": "Context Pack context-pack ctx coding agent CLI fork upstream project knowledge decisions",
+    "text": "Context Pack is an upstream project by the aprameyak/context-pack repository, which Aayush has forked. The compared default branches show no independent commits on his fork as of December 27, 2026. It describes a convention and ctx CLI for retrieving relevant project decisions and preferences alongside AGENTS.md. Do not attribute the CLI's creation or original development to Aayush, list it as his original work, or assert a specific contribution without additional evidence.",
     "actions": [
       {
-        "label": "Context Pack source",
-        "url": "https://github.com/ayush-barot/context-pack"
+        "label": "View upstream Context Pack",
+        "url": "https://github.com/aprameyak/context-pack"
       }
     ]
   },
@@ -231,11 +235,11 @@
     "id": "certs",
     "title": "Public HackerRank certificate links",
     "keywords": "certification certificates hackerrank java javascript intermediate basic sql advanced node.js c# css r qualifications",
-    "text": "The original public portfolio lists ten HackerRank certificates: Java Basic, JavaScript Basic, JavaScript Intermediate, SQL Basic, SQL Intermediate, SQL Advanced, Node.js Intermediate, C# Basic, CSS Basic and R Basic. Certification links are shown in the portfolio. No additional certifications claimed.",
+    "text": "The original public portfolio lists ten HackerRank certificates: Java Basic, JavaScript Basic, JavaScript Intermediate, SQL Basic, SQL Intermediate, SQL Advanced, Node.js Intermediate, C# Basic, CSS Basic and R Basic. All ten direct certificate links are shown in the portfolio’s certification disclosure. No additional certifications claimed.",
     "actions": [
       {
         "label": "View certifications",
-        "url": "#about"
+        "url": "#certifications"
       },
       {
         "label": "SQL Advanced certificate",
@@ -244,6 +248,26 @@
       {
         "label": "Java Basic certificate",
         "url": "https://www.hackerrank.com/certificates/e2599177d7c6"
+      }
+    ]
+  },
+  {
+    "id": "stryde",
+    "title": "STRYDE sneaker storefront demo",
+    "keywords": "stryde sneaker sneakers store storefront catalogue shoes product design 3d motion lab comparison catalogue size inventory javascript node sqlite",
+    "text": "STRYDE is Aayush’s public sneaker catalogue and storefront demo. Its public repository documents 40 initial catalogue pairs, model comparisons, wishlists, size-level stock and a 3D concept lab. It uses JavaScript, Node.js and SQLite, with a Cloudflare D1 adapter. Browsing the catalogue is public. Checkout is conditional on verified listings, released stock, customer authentication, delivery and payment configuration; do not claim current stock, live merchant activation, completed sales, shipping or payment availability without verification. Do not present the demo as a client engagement or operating merchant.",
+    "actions": [
+      {
+        "label": "Explore STRYDE catalogue",
+        "url": "https://stryde-motion.parth-radadi-9362.chatgpt.site/"
+      },
+      {
+        "label": "View STRYDE source",
+        "url": "https://github.com/ayush-barot/stryde-store"
+      },
+      {
+        "label": "Featured storefront",
+        "url": "#featured-storefront"
       }
     ]
   }
