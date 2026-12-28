@@ -2,7 +2,7 @@
 
 My personal portfolio features Python, backend engineering and full-stack projects.
 
-**[Live portfolio](https://aayush-portfolio-omega-lake.vercel.app/)**
+**[Live portfolio](https://aayushbarot.is-a.dev/)**
 
 ## Featured projects
 - [Fieldnotes Commerce](https://github.com/ayush-barot/fieldnotes-commerce) — [Live demo](https://fieldnotes-store-m7ky.onrender.com/)
